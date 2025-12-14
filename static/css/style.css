@@ -1124,83 +1124,84 @@ label {
   color: #fff;
   cursor: pointer;
 }
-
-/* Mobile */
+/* ===============================
+   GLOBAL MOBILE RESET
+================================ */
 @media (max-width: 768px) {
-  .skills-hub {
-    width: auto;
+
+  /* ---------- Sections ---------- */
+  .section {
+    padding: 40px 6vw;
+  }
+
+  /* ---------- SKILLS (Radial → Grid) ---------- */
+  .skills-hub,
+  .skills-radial {
+    position: static;
+    width: 100%;
     height: auto;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+    gap: 16px;
+    transform: none;
   }
 
   .skill-center {
-    position: static;
     grid-column: span 2;
-    margin-bottom: 20px;
-  }
-
-  .skill-node {
     position: static;
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 20px auto;
+    font-size: 1.1rem;
+  }
+
+  .skill-node,
+  .skill-chip {
+    position: static !important;
     transform: none !important;
-  }
-}
-@media (max-width: 768px) {
-  .skill-center {
-    width: 180px;
-    height: 180px;
-    font-size: 1.2rem;
-  }
-
-  .skill-pill {
-    padding: 8px 16px;
+    text-align: center;
     font-size: 0.85rem;
+    padding: 8px 12px;
   }
-}
 
-@media (max-width: 768px) {
-  .section {
-    padding: 48px 5vw;
-  }
-}
-
-@media (max-width: 768px) {
+  /* ---------- TIMELINE ---------- */
   .timeline {
+    position: relative;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    gap: 32px;
   }
 
   .timeline-line {
-    left: 16px;
+    left: 12px;
   }
 
   .timeline-item {
     flex-direction: column;
     align-items: flex-start;
-    padding-left: 48px;
+    padding-left: 40px;
   }
 
   .timeline-card {
     width: 100%;
-    margin: 16px 0 0 0;
-  }
-}
-@media (max-width: 768px) {
-  .skills-radial {
-    transform: scale(0.9);
+    margin: 12px 0 0 0;
   }
 
-  .skill-chip {
-    font-size: 0.85rem;
-    padding: 6px 12px;
-  }
-}
-@media (max-width: 768px) {
+  /* ---------- PROJECTS ---------- */
   .projects-grid {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 20px;
   }
+
+  .project-card {
+    width: 100%;
+  }
+
+  /* ---------- TEXT FIXES ---------- */
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.4rem; }
+  p  { font-size: 0.95rem; }
+
 }
+
