@@ -1,0 +1,243 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section id="hero" class="hero">
+  <div class="container hero-inner">
+    <div class="hero-left">
+      <h1 class="hero-title">
+        <span class="lettering" id="heroText">
+          Hi, I'm <span class="gradient-name">Jasin Joji</span>
+        </span>
+      </h1>
+
+      <p class="hero-subtitle" id="typed">{{ resume.title }}</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#projects">See Projects</a>
+        <a class="btn btn-ghost" href="#contact">Contact Me</a>
+      </div>
+      <div class="quick-info">
+        <div class="info-item"><strong>Intern:</strong> Petra</div>
+        <div class="info-item"><strong>Ongoing:</strong> Mentor–Mentee Platform</div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="{{ url_for('static', filename='images/image.png') }}" alt="Decorative profile background">
+    </div>
+    <div class="hero-right">
+      <div class="hero-card reveal">
+        <div class="profile-card reveal">
+          <div class="profile-frame">
+            <img src="{{ url_for('static', filename='images/image.png') }}" alt="Profile avatar" class="profile-img">
+          </div>
+        </div>
+        <div class="hero-card-info">
+          <h3>{{ resume.name }}</h3>
+          <p class="muted">{{ resume.title }}</p>
+          <a href="#contact" class="hero-hire">Hire Me</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="about-section">
+  <div class="container about-container">
+    <h2 class="section-heading">About Me</h2>
+  <div class="about-content">
+    <p>
+      I’m a <strong>Computer Science student</strong> and aspiring 
+      <strong>Full-Stack Developer</strong> who enjoys turning ideas into 
+      meaningful digital experiences. I like building clean, 
+      <strong>user-focused applications</strong> and exploring how 
+      <strong>AI can enhance the way people interact with technology</strong>.
+    </p>
+
+    <p>
+      Currently, I’m interning at <strong>Petra</strong>, gaining real-world 
+      development experience in collaborative environments. I’ve worked on 
+      projects like <strong>Fabric defect detector</strong>,<strong>MoodSpeak AI</strong>, an AI-powered emotion-aware 
+      system, and the <strong>Mentor–Mentee Platform</strong>, designed to create 
+      impactful learning connections through thoughtful system design.
+    </p>
+
+    <p>
+      Beyond technical skills, I value 
+      <strong>clear communication, problem-solving, teamwork, empathy,</strong> 
+      and <strong>self-discipline</strong>. I enjoy breaking down complex ideas, 
+      learning from feedback, and improving through iteration. I’m driven by 
+      curiosity, consistency, and a genuine passion for building technology 
+      that makes a difference.
+    </p>
+  </div>
+</section>
+
+
+<section id="education" class="education">
+  <h2 class="section-heading">Education</h2>
+  <div class="edu-timeline">
+    <div class="edu-item left">
+      <div class="edu-marker">
+        <span class="edu-dot"></span>
+        <span class="edu-year">2020</span>
+      </div>
+      <div class="edu-card">
+        <h3>High School (ICSE)</h3>
+        <p>Mary Matha ICSE School, Pudukkad</p>
+        <strong>90%</strong>
+      </div>
+    </div>
+
+    <div class="edu-item right">
+      <div class="edu-marker">
+        <span class="edu-dot"></span>
+        <span class="edu-year">2020 – 2022</span>
+      </div>
+      <div class="edu-card">
+        <h3>Higher Secondary School</h3>
+        <p>St. Anthony’s HSS, Pudukkad</p>
+        <strong>92%</strong>
+      </div>
+    </div>
+    <div class="edu-item left">
+      <div class="edu-marker">
+        <span class="edu-dot"></span>
+        <span class="edu-year">2022 – 2025</span>
+      </div>
+      <div class="edu-card">
+        <h3>Bachelor in Computer Science</h3>
+        <p>Little Flower College, Guruvayur</p>
+        <strong>7.9 CGPA</strong>
+      </div>
+    </div>
+    <div class="edu-item right">
+      <div class="edu-marker">
+        <span class="edu-dot"></span>
+        <span class="edu-year">2025 – 2027</span>
+      </div>
+      <div class="edu-card">
+        <h3>Master of Computer Applications</h3>
+        <p>Rajagiri College of Social Sciences</p>
+        <strong>Pursuing</strong>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="projects">
+  <div class="container">
+    <h2 class="projects-title">Projects and Internships</h2>
+    <div class="projects-grid">
+      {% for p in resume.projects %}
+      <article class="project-card reveal">
+        <div class="project-glow"></div>
+        <header class="project-header">
+          <h3>{{ p.title }}</h3>
+          {% if p.tech %}
+          <div class="project-tech">
+            {% for t in p.tech %}
+            <span class="project-tag-tech">{{ t }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </header>
+        <p class="project-desc">{{ p.desc }}</p>
+        <footer class="project-footer">
+          <a href="#contact" class="project-link">
+            Ask about this <span>→</span>
+          </a>
+          <div class="project-tags">
+            {% if p.tag %}<span class="project-main-tag">{{ p.tag }}</span>{% endif %}
+          </div>
+        </footer>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<!-- ================= SKILLS ================= -->
+<section id="skills" class="skills-section">
+  <h2 class="section-heading">Skills & Impact</h2>
+
+  <div class="skills-hub">
+
+    <!-- Center -->
+    <div class="skill-center">My Skill Stack</div>
+
+    <!-- Skills -->
+    <button class="skill-node" data-skill="python">Python</button>
+    <button class="skill-node" data-skill="backend">Backend</button>
+    <button class="skill-node" data-skill="frontend">Frontend</button>
+    <button class="skill-node" data-skill="ai">AI / NLP</button>
+    <button class="skill-node" data-skill="database">Database</button>
+
+  </div>
+
+  <!-- Popup -->
+  <div class="skill-popup" id="skillPopup">
+    <div class="popup-content">
+      <button class="popup-close">&times;</button>
+      <h3 id="popupTitle"></h3>
+      <p id="popupDesc"></p>
+      <ul id="popupList"></ul>
+    </div>
+  </div>
+</section>
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact">
+  <div class="container">
+    <h2 class="section-heading">Get in Touch</h2>
+    <div class="contact-grid">
+      <!-- CONTACT FORM -->
+      <div class="contact-glass">
+        <form method="post" class="contact-form">
+          <div class="form-group">
+            <label>Name *</label>
+            <input type="text" name="name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" name="subject" value="Enquiry from portfolio">
+          </div>
+          <div class="form-group">
+            <label>Message *</label>
+            <textarea name="message" rows="5"
+                      placeholder="Tell me about your idea..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            Send Message 🚀
+          </button>
+        </form>
+      </div>
+
+      <!-- CONTACT INFO -->
+       <br>
+      <div class="contact-info-card reveal">
+        <h2>Contact Info</h2>
+        <div class="contact-item">
+          <div class="contact-label">Email</div>
+          <div class="contact-value">
+            <a href="mailto:jasinjoji@gmail.com" class="contact-link" id="contact-email">jasinjoji@gmail.com</a>
+            <button class="contact-copy" data-copy="jasinjoji@gmail.com" aria-label="Copy email">Copy</button>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">GitHub</div>
+          <div class="contact-value"><a href="https://github.com/Jasinjoji" target="_blank" class="contact-link">github.com/Jasinjoji</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value"><a href="https://www.linkedin.com/in/jasin-joji" target="_blank" class="contact-link">linkedin.com/in/jasin-joji</a></div>
+        </div>
+        <div class="small-note">Open to internships, collaborations, and guidance 💬</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
