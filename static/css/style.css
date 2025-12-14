@@ -1164,29 +1164,6 @@ label {
     padding: 8px 12px;
   }
 
-  /* ---------- TIMELINE ---------- */
-  .timeline {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-  }
-
-  .timeline-line {
-    left: 12px;
-  }
-
-  .timeline-item {
-    flex-direction: column;
-    align-items: flex-start;
-    padding-left: 40px;
-  }
-
-  .timeline-card {
-    width: 100%;
-    margin: 12px 0 0 0;
-  }
-
   /* ---------- PROJECTS ---------- */
   .projects-grid {
     display: flex;
@@ -1204,4 +1181,83 @@ label {
   p  { font-size: 0.95rem; }
 
 }
+/* ===============================
+   EDUCATION – MOBILE FIX
+   (matches edu-* classes)
+================================ */
+@media (max-width: 768px) {
+
+  .edu-timeline {
+    position: relative;
+    padding-left: 28px;
+  }
+
+  /* vertical line */
+  .edu-timeline::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, #6ae3ff, #7c5cff);
+  }
+
+  .edu-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 42px;
+    padding-left: 24px;
+  }
+
+  /* remove desktop left/right behaviour */
+  .edu-item.left,
+  .edu-item.right {
+    align-items: flex-start;
+  }
+
+  .edu-marker {
+    position: relative;
+    left: -24px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .edu-dot {
+    width: 12px;
+    height: 12px;
+    background: #6ae3ff;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .edu-year {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #7c5cff, #6ae3ff);
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  .edu-card {
+    width: 100%;
+    margin: 0;
+    padding: 16px;
+  }
+
+  .edu-card h3 {
+    font-size: 1.1rem;
+    line-height: 1.4;
+  }
+
+  .edu-card p {
+    font-size: 0.9rem;
+  }
+}
+
 
